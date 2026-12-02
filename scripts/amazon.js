@@ -1,3 +1,4 @@
+
 import { cart, addToCart, calculateQuantityCarts } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
@@ -25,7 +26,7 @@ products.forEach((product) => {
           </div>
 
           <div class="product-price">
-            $${formatCurrency(product.priceCents)}
+            ${formatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
@@ -64,7 +65,7 @@ document.querySelector('.js-products-grid').innerHTML = productHTML;
 
 updateCartQuantity(); //update the cart quantity in the header when the page loads
 
-function updateCartQuantity() {
+function updateCartQuantity(){
   const cartQuantity = calculateQuantityCarts();
 
   //update the cart quantity in the header
@@ -89,19 +90,15 @@ document.querySelectorAll('.js-add-cart').forEach((button) => {
       `.js-display-add-message-${productId}`
     );
 
-    const wasAdded = addToCart(productId, valueSelection);
+    addToCart(productId, valueSelection);
     updateCartQuantity();
 
-    // --------- condition to show the added pop-up message if it was added. ----
-    if (wasAdded) {
-      displayMessageAdded.classList.add('added-to-cart-visible');
+    displayMessageAdded.classList.add('added-to-cart-visible');
 
+    clearTimeout(addedMessageTimeout[productId]);
 
-      clearTimeout(addedMessageTimeout[productId]);
-
-      addedMessageTimeout[productId] = setTimeout(() => {
-        displayMessageAdded.classList.remove('added-to-cart-visible');
-      }, 2000);
-    }
+    addedMessageTimeout[productId] = setTimeout(() => {
+      displayMessageAdded.classList.remove('added-to-cart-visible');
+    }, 2000);
   });
 });
