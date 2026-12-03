@@ -22,9 +22,9 @@ export function getDeliveryOption(deliveryOptionId){
 
     let deliveryOption;
 
-    deliveryOptions.forEach((option) => {
+    deliveryOption = deliveryOptions.find((option) => {
         if (option.id === deliveryOptionId) {
-            deliveryOption = option;
+            return true;
         }
     });
 
