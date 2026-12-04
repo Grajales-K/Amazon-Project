@@ -27,9 +27,9 @@ function saveToStorage() {
 export function addToCart(productId, valueSelection) {
   let matchingItem;
 
-  cart.forEach((cartItem) => {
+  matchingItem = cart.find((cartItem) => {
     if (productId === cartItem.productId) {
-      matchingItem = cartItem;
+      return true;
     }
   });
 
@@ -50,9 +50,11 @@ export function addToCart(productId, valueSelection) {
 // Update cart quantity cart elements 
 export function calculateQuantityCarts() {
   let cartQuantity = 0;
-  cart.forEach((item) => {
-    cartQuantity += item.quantity;
-  });
+
+  cartQuantity = cart.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
+
   console.log(cartQuantity);
   return cartQuantity;
 }
@@ -61,12 +63,9 @@ export function calculateQuantityCarts() {
 
 // to know how to deleted one of the product, we can create a new array, loop through each item, add the product except the one we want to delete, and then assign the new array to the cart.
 export function removeFromCart(productId) {
-  const newCart = [];
 
-  cart.forEach((cartItem) => {
-    if (cartItem.productId !== productId) {
-      newCart.push(cartItem);
-    }
+  cart = cart.filter((cartItem) => {
+    return cartItem.productId !== productId;
   });
 
   cart = newCart;
