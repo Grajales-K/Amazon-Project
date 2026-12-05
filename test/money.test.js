@@ -11,3 +11,9 @@ if (formatCurrency(0) === '0.00') {
 } else {
     console.log('failed')
 }
+
+if (formatCurrency(2901) === '29.01') {
+    console.log('passed')
+} else {
+    console.log('failed')
+}
