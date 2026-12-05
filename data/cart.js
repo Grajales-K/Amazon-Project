@@ -76,11 +76,14 @@ export function removeFromCart(productId) {
 
 
 export function updateQuantity(productId, newQuantity) {
-  cart.forEach((cartItem) => {
-    if (cartItem.productId === productId) {
-      cartItem.quantity = newQuantity;
-    }
+  let matchingItem;
+
+  matchingItem = cart.find((cartItem) => {
+    return cartItem.productId === productId;
   })
+
+  matchingItem.quantity = newQuantity;
+  
   saveToStorage();
 }
 
