@@ -64,7 +64,7 @@ export function calculateQuantityCarts() {
 // to know how to deleted one of the product, we can create a new array, loop through each item, add the product except the one we want to delete, and then assign the new array to the cart.
 export function removeFromCart(productId) {
 
-  cart = cart.filter((cartItem) => {
+  const newCart = cart.filter((cartItem) => {
     return cartItem.productId !== productId;
   });
 
