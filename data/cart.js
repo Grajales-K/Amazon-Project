@@ -82,6 +82,10 @@ export function updateQuantity(productId, newQuantity) {
     return cartItem.productId === productId;
   })
 
+  if (!matchingItem) {
+    return;
+  }
+
   matchingItem.quantity = newQuantity;
   
   saveToStorage();
@@ -92,11 +96,14 @@ export function updateQuantity(productId, newQuantity) {
 export function updateDeliveryOption(productId, deliveryOptionId){
   let matchingItem;
 
-  cart.forEach((cartItem) => {
-    if (productId === cartItem.productId) {
-      matchingItem = cartItem;
-    }
+  matchingItem = cart.find((cartItem) => {
+    return cartItem.productId === productid;
   });
+
+  //if we dint fin the product just exit the function
+  if (!matchingItem) {
+    return;
+  }
 
   matchingItem.deliveryOptionId = deliveryOptionId;
 
