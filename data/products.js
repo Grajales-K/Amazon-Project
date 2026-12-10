@@ -1,13 +1,9 @@
 export function getProduct(productId){
 
-  //placeholder for the matching item selected from the products array
-  let matchingProduct;
-
   //loop through the products array to find the matching produt for the cart item
-  products.forEach((product) => {
-    if (product.id === productId) {
-      matchingProduct = product;
-    }
+  const matchingProduct =  products.find((product) => {
+    return product.id === productId;
+    
   });
 
     return matchingProduct;
