@@ -97,7 +97,7 @@ export function updateDeliveryOption(productId, deliveryOptionId){
   let matchingItem;
 
   matchingItem = cart.find((cartItem) => {
-    return cartItem.productId === productid;
+    return cartItem.productId === productId;
   });
 
   //if we dint fin the product just exit the function
